@@ -1,0 +1,147 @@
+/* Basic Reset & Body Styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    background-color: #f0f0f0; /* For screen viewing */
+}
+
+/* Print Page Wrapper - For screen, stack them */
+.print-page {
+    width: 8.5in; /* Standard Letter Width */
+    max-height: 11in; /* Max height for screen, but content will dictate actual height */
+    margin: 20px auto; /* Center on screen */
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    overflow: hidden; /* Prevent content from spilling out */
+    display: flex; /* Use flex to center the grid inside */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column; /* Ensure grid takes full height */
+}
+
+/* Flashcard Grid Styling */
+.flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    grid-template-rows: repeat(2, 1fr);    /* 2 rows */
+    width: 100%; /* Take full width of print-page */
+    height: 5in; /* <-- THIS IS THE KEY FOR SCREEN HEIGHT */
+    box-sizing: border-box; /* Include padding/border in width/height */
+    border: 2px dashed blue; /* Add a strong border to see the grid itself */
+}
+
+/* Individual Flashcard Styling */
+.flashcard {
+    border: 1px solid #ccc; /* Visual border for cutting */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1.5em;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: hidden; /* Prevent content from spilling */
+}
+
+.flashcard .content {
+    max-width: 90%; /* Prevent content from touching edges */
+    max-height: 90%;
+    word-wrap: break-word; /* Break long words */
+}
+
+/* ==========================================================================
+   PRINT STYLES - Base for all print orientations
+   ========================================================================== */
+@media print {
+    body {
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .print-page {
+        width: 100vw; /* Full viewport width */
+        height: 100vh; /* Full viewport height */
+        margin: 0;
+        box-shadow: none;
+        display: flex !important; /* Ensure it's flex for print */
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        page-break-after: always; /* Force a page break AFTER each print-page */
+        padding: 0; /* Remove padding for print */
+
+        visibility: visible !important;
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        max-height: none !important; /* Remove max-height for print */
+    }
+
+    /* The last print-page should not have a page break after it */
+    .print-page:last-of-type {
+        page-break-after: avoid;
+    }
+
+    .flashcard-grid {
+        display: grid !important; /* Ensure grid layout */
+        width: 100%;
+        height: 100% !important; /* Override screen height for print */
+        border: 1px solid black; /* Stronger border for cutting */
+        box-sizing: border-box;
+    }
+
+    /* Default for back side in print: no rotation */
+    .flashcard-grid.back-side {
+        transform: rotate(0deg);
+        transform-origin: center center;
+
+        /* --- IMPORTANT: Apply reordered for ALL PRINT VIEWS --- */
+        .flashcard:nth-child(1) { order: 2 !important; } /* Back 1 goes to position of Back 2 */
+        .flashcard:nth-child(2) { order: 1 !important; } /* Back 2 goes to position of Back 1 */
+        .flashcard:nth-child(3) { order: 4 !important; } /* Back 3 goes to position of Back 4 */
+        .flashcard:nth-child(4) { order: 3 !important; } /* Back 4 goes to position of Back 3 */
+    }
+
+    .flashcard {
+        border: 1px solid black; /* Stronger border for cutting */
+    }
+
+    body, .print-page {
+        background-color: white !important;
+    }
+}
+
+/* ==========================================================================
+   PRINT STYLES - PORTRAIT Orientation Specific (Only rotation, no order)
+   ========================================================================== */
+@media print and (orientation: portrait) {
+    /* When in PORTRAIT:
+       - User wants "Flip on LONG side" (11in edge)
+       - This means the back content should be RIGHT-SIDE UP relative to the front.
+       - So, 0 degrees rotation.
+       - The reordering is handled by the general @media print block.
+    */
+    .flashcard-grid.back-side {
+        transform: rotate(0deg); /* No rotation for flip on long side in portrait */
+    }
+}
+
+/* ==========================================================================
+   PRINT STYLES - LANDSCAPE Orientation Specific (Only rotation, no order)
+   ========================================================================== */
+@media print and (orientation: landscape) {
+    /* When in LANDSCAPE:
+       - User wants "Flip on SHORT side" (8.5in edge)
+       - This means the back content should be RIGHT-SIDE UP relative to the front.
+       - So, 0 degrees rotation.
+       - The reordering is handled by the general @media print block.
+    */
+    .flashcard-grid.back-side {
+        transform: rotate(0deg); /* No rotation for flip on short side in landscape */
+    }
+}
