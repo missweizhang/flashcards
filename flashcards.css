@@ -19,6 +19,24 @@ body {
     border-radius: 8px;
     width: 8.5in; /* Match page width */
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.controls .title-input {
+    padding: 8px 10px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 250px; /* Adjust width as needed */
+    max-width: 100%;
+    height: 38px;
+}
+.controls .title-input::placeholder {
+    color: #aaa;
 }
 .controls button {
     padding: 8px 15px;
@@ -28,7 +46,6 @@ body {
     color: white;
     border: none;
     border-radius: 5px;
-    margin-bottom: 10px;
 }
 .controls button:hover {
     background-color: #0056b3;
@@ -37,6 +54,8 @@ body {
     font-size: 0.9em;
     color: #777;
     margin: 0;
+    flex-basis: 100%; /* Make info message take full width */
+    text-align: center;
 }
 
 

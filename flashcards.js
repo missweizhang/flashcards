@@ -156,6 +156,32 @@ function adjustFontSizeToFit(flashcard, baseFontSizePt = 18, minFontSizePt = 12)
                     });
                 }
 
+                // --- Title Textbox Logic ---
+                const titleInput = document.getElementById('flashcardTitle');
+                if (titleInput) {
+                    // Load saved title from localStorage if available
+                    const savedTitle = localStorage.getItem('flashcardSetTitle');
+                    if (savedTitle) {
+                        titleInput.value = savedTitle;
+                        document.title = `Flashcards - ${savedTitle}`;
+                    }
+
+                    // Update title on Enter key press
+                    titleInput.addEventListener('keypress', (event) => {
+                        if (event.key === 'Enter') {
+                            const newTitle = titleInput.value.trim();
+                            if (newTitle) {
+                                document.title = `Flashcards - ${newTitle}`;
+                                localStorage.setItem('flashcardSetTitle', newTitle); // Save to local storage
+                            } else {
+                                document.title = 'Flashcards'; // Default title
+                                localStorage.removeItem('flashcardSetTitle'); // Remove from local storage
+                            }
+                            titleInput.blur();
+                        }
+                    });
+                }
+
             })
             .catch(error => {
                 console.error('Error loading flashcards:', error);
