@@ -1,4 +1,8 @@
 /* Basic Reset & Body Styling */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
     margin: 0;
     padding: 0;
@@ -6,18 +10,48 @@ body {
     background-color: #f0f0f0; /* For screen viewing */
 }
 
+/* Controls Styling */
+.controls {
+    text-align: center;
+    margin: 20px auto;
+    padding: 10px;
+    background-color: #e0e0e0;
+    border-radius: 8px;
+    width: 8.5in; /* Match page width */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.controls button {
+    padding: 8px 15px;
+    font-size: 1em;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+.controls button:hover {
+    background-color: #0056b3;
+}
+.controls .info-message {
+    font-size: 0.9em;
+    color: #777;
+    margin: 0;
+}
+
+
 /* Print Page Wrapper - For screen, stack them */
 .print-page {
-    width: 8.5in; /* Standard Letter Width */
+    width: 8.5in;
     max-height: 11in; /* Max height for screen, but content will dictate actual height */
     margin: 20px auto; /* Center on screen */
     background-color: white;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    overflow: hidden; /* Prevent content from spilling out */
-    display: flex; /* Use flex to center the grid inside */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    flex-direction: column; /* Ensure grid takes full height */
 }
 
 /* Flashcard Grid Styling */
@@ -25,59 +59,106 @@ body {
     display: grid;
     grid-template-columns: repeat(2, 1fr); /* 2 columns */
     grid-template-rows: repeat(2, 1fr);    /* 2 rows */
-    width: 100%; /* Take full width of print-page */
-    height: 5in; /* <-- THIS IS THE KEY FOR SCREEN HEIGHT */
-    box-sizing: border-box; /* Include padding/border in width/height */
-    border: 2px dashed blue; /* Add a strong border to see the grid itself */
+    width: 100%;
+    height: 5in;
+    border: 2px dashed blue;
 }
 
 /* Individual Flashcard Styling */
 .flashcard {
+    font-size: 16pt;
+    line-height: 1.4;
     border: 1px solid #ccc; /* Visual border for cutting */
+    padding: 0;
+
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: flex-start;
     align-items: center;
     text-align: center;
-    font-size: 1.5em;
-    padding: 10px;
-    box-sizing: border-box;
     overflow: hidden; /* Prevent content from spilling */
 }
 
+
 .flashcard .content {
-    max-width: 90%; /* Prevent content from touching edges */
-    max-height: 90%;
-    word-wrap: break-word; /* Break long words */
+    width: 100%;
+    /* height: 100%; /* this is set programmatically after adjusting font to fit*/
+    padding: 15px;
+    text-align: center;
+    color: #777;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
+/* center vertically in remaining space */
+.flashcard .content span:last-child {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+/* Styling for the reference text */
+.flashcard-reference {
+    display: block; /* Make reference take its own line */
+    margin-bottom: 0.5em;
+    color: #555;
+}
+
+/* Kaiti font for Chinese text and reference */
+.chinese-text,
+.flashcard-grid.front-side .flashcard .flashcard-reference {
+    font-family: "KaiTi", "Kaiti SC", "STKaiti", "Microsoft YaHei", "PingFang SC", serif;
+}
+
+/* Quicksand font for English text and reference */
+.english-text,
+.flashcard-grid.back-side .flashcard .flashcard-reference {
+    font-family: "Quicksand", sans-serif;
+}
+
+/* --- Line Break Preference when toggle is active --- */
+body.prefer-punctuation-breaks .flashcard .content {
+    word-break: keep-all; /* Prevent breaking in the middle of words/CJK characters */
+    overflow-wrap: break-word; /* IMPORTANT: Still allow breaking if 'keep-all' causes overflow */
+}
+
+
 /* ==========================================================================
-   PRINT STYLES - Base for all print orientations
+   PRINT STYLES
    ========================================================================== */
 @media print {
+    .controls {
+      display: none !important; /* Hide controls in print */
+    }
+
     body {
-        margin: 0;
-        padding: 0;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
 
-    .print-page {
-        width: 100vw; /* Full viewport width */
-        height: 100vh; /* Full viewport height */
+    body, .print-page {
+        background-color: white !important;
         margin: 0;
+        padding: 0;
+    }
+
+    .print-page {
+        width: 100vw;
+        height: 100vh;
         box-shadow: none;
-        display: flex !important; /* Ensure it's flex for print */
+        display: flex;
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        page-break-after: always; /* Force a page break AFTER each print-page */
-        padding: 0; /* Remove padding for print */
+        page-break-after: always;
 
         visibility: visible !important;
         position: static !important;
         top: auto !important;
         left: auto !important;
-        margin: 0 !important;
         box-shadow: none !important;
         max-height: none !important; /* Remove max-height for print */
     }
@@ -88,18 +169,14 @@ body {
     }
 
     .flashcard-grid {
-        display: grid !important; /* Ensure grid layout */
+        display: grid;
         width: 100%;
-        height: 100% !important; /* Override screen height for print */
+        height: 100% !important;
         border: 1px solid black; /* Stronger border for cutting */
-        box-sizing: border-box;
     }
 
     /* Default for back side in print: no rotation */
     .flashcard-grid.back-side {
-        transform: rotate(0deg);
-        transform-origin: center center;
-
         /* --- IMPORTANT: Apply reordered for ALL PRINT VIEWS --- */
         .flashcard:nth-child(1) { order: 2 !important; } /* Back 1 goes to position of Back 2 */
         .flashcard:nth-child(2) { order: 1 !important; } /* Back 2 goes to position of Back 1 */
@@ -107,41 +184,7 @@ body {
         .flashcard:nth-child(4) { order: 3 !important; } /* Back 4 goes to position of Back 3 */
     }
 
-    .flashcard {
-        border: 1px solid black; /* Stronger border for cutting */
-    }
-
-    body, .print-page {
-        background-color: white !important;
-    }
-}
-
-/* ==========================================================================
-   PRINT STYLES - PORTRAIT Orientation Specific (Only rotation, no order)
-   ========================================================================== */
-@media print and (orientation: portrait) {
-    /* When in PORTRAIT:
-       - User wants "Flip on LONG side" (11in edge)
-       - This means the back content should be RIGHT-SIDE UP relative to the front.
-       - So, 0 degrees rotation.
-       - The reordering is handled by the general @media print block.
-    */
-    .flashcard-grid.back-side {
-        transform: rotate(0deg); /* No rotation for flip on long side in portrait */
-    }
-}
-
-/* ==========================================================================
-   PRINT STYLES - LANDSCAPE Orientation Specific (Only rotation, no order)
-   ========================================================================== */
-@media print and (orientation: landscape) {
-    /* When in LANDSCAPE:
-       - User wants "Flip on SHORT side" (8.5in edge)
-       - This means the back content should be RIGHT-SIDE UP relative to the front.
-       - So, 0 degrees rotation.
-       - The reordering is handled by the general @media print block.
-    */
-    .flashcard-grid.back-side {
-        transform: rotate(0deg); /* No rotation for flip on short side in landscape */
+    .flashcard .content {
+       padding: 50px !important;
     }
 }

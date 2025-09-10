@@ -3,46 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Printable 2x2 Flashcards</title>
+    <title>Printable 2x2 Flashcards - Bible Verses</title>
     <link rel="stylesheet" href="flashcards.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
 </head>
-<body> <!-- REMOVED class="show-front-only" -->
+<body>
 
-    <!-- Wrapper for the Front Page -->
-    <div class="print-page">
-        <div class="flashcard-grid front-side">
-            <div class="flashcard">
-                <div class="content">Front 1</div>
-            </div>
-            <div class="flashcard">
-                <div class="content">Front 2</div>
-            </div>
-            <div class="flashcard">
-                <div class="content">Front 3</div>
-            </div>
-            <div class="flashcard">
-                <div class="content">Front 4</div>
-            </div>
-        </div>
+    <div class="controls">
+        <button id="toggleLineBreak">Toggle Punctuation Line Breaks</button>
+        <p class="info-message">Note: Font size auto-adjusts to fit content.</p>
     </div>
 
-    <!-- Wrapper for the Back Page -->
-    <div class="print-page">
-        <div class="flashcard-grid back-side">
-            <div class="flashcard">
-                <div class="content">Back 1</div>
-            </div>
-            <div class="flashcard">
-                <div class="content">Back 2</div>
-            </div>
-            <div class="flashcard">
-                <div class="content">Back 3</div>
-            </div>
-            <div class="flashcard">
-                <div class="content">Back 4</div>
-            </div>
-        </div>
+    <div id="flashcard-container">
+        <!-- Flashcards will be dynamically loaded here by JavaScript -->
     </div>
+
+    <script src="flashcards.js"></script>
 
 </body>
 </html>
