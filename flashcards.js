@@ -40,8 +40,6 @@ function adjustFontSizeToFit(flashcard, baseFontSizePt = 18, minFontSizePt = 12)
 }
 
 
-
-
     /**
      * Apply font sizing to all flashcards individually
      */
@@ -49,6 +47,19 @@ function adjustFontSizeToFit(flashcard, baseFontSizePt = 18, minFontSizePt = 12)
         document.querySelectorAll('.flashcard').forEach(card => {
             adjustFontSizeToFit(card);
         });
+    }
+
+    // Helper function to update toggle switch UI
+    function updateToggleUI(toggleElement, isActive, activeText, inactiveText) {
+        const statusSpan = toggleElement.querySelector('.toggle-status');
+        toggleElement.setAttribute('aria-pressed', isActive);
+        if (isActive) {
+            toggleElement.classList.add('active');
+            statusSpan.textContent = activeText;
+        } else {
+            toggleElement.classList.remove('active');
+            statusSpan.textContent = inactiveText;
+        }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -147,12 +158,48 @@ function adjustFontSizeToFit(flashcard, baseFontSizePt = 18, minFontSizePt = 12)
                 // Re-apply adjustments on window resize
                 window.addEventListener('resize', applyFontSizes);
 
-                // Toggle button logic
-                const toggleButton = document.getElementById('toggleLineBreak');
-                if (toggleButton) {
-                    toggleButton.addEventListener('click', () => {
-                        document.body.classList.toggle('prefer-punctuation-breaks');
-                        applyFontSizes();
+                // --- Toggle Punctuation Line Breaks Button Logic ---
+                const toggleLineBreakElement = document.getElementById('toggleLineBreak');
+                const punctuationModeInfo = document.querySelector('.punctuation-mode-info');
+                if (toggleLineBreakElement) {
+                    // Load saved state from localStorage
+                    const savedLineBreakMode = localStorage.getItem('preferPunctuationBreaksActive');
+                    const isLineBreakActive = (savedLineBreakMode === 'true');
+                    if (isLineBreakActive) {
+                        document.body.classList.add('prefer-punctuation-breaks');
+                    }
+                    updateToggleUI(toggleLineBreakElement, isLineBreakActive, 'Punctuation', 'Default');
+                    punctuationModeInfo.style.display = isLineBreakActive ? 'block' : 'none';
+
+                    toggleLineBreakElement.addEventListener('click', () => {
+                        const isActive = document.body.classList.toggle('prefer-punctuation-breaks');
+                        localStorage.setItem('preferPunctuationBreaksActive', isActive);
+                        updateToggleUI(toggleLineBreakElement, isActive, 'Punctuation', 'Default');
+                        punctuationModeInfo.style.display = isActive ? 'block' : 'none';
+                        applyLayoutAdjustments();
+                    });
+                }
+
+                // --- Toggle Bible Verse Mode Button Logic ---
+                const toggleBibleVerseModeElement = document.getElementById('toggleBibleVerseMode');
+                const bibleModeInfo = document.querySelector('.bible-mode-info');
+
+                if (toggleBibleVerseModeElement) {
+                    // Load saved state from localStorage
+                    const savedBibleVerseMode = localStorage.getItem('bibleVerseModeActive');
+                    const isBibleVerseActive = (savedBibleVerseMode === 'true');
+                    if (isBibleVerseActive) {
+                        document.body.classList.add('bible-verse-mode');
+                    }
+                    updateToggleUI(toggleBibleVerseModeElement, isBibleVerseActive, 'Bible Mode', 'Normal Mode');
+                    bibleModeInfo.style.display = isBibleVerseActive ? 'block' : 'none';
+
+                    toggleBibleVerseModeElement.addEventListener('click', () => {
+                        const isActive = document.body.classList.toggle('bible-verse-mode');
+                        localStorage.setItem('bibleVerseModeActive', isActive);
+                        updateToggleUI(toggleBibleVerseModeElement, isActive, 'Bible Mode', 'Normal Mode');
+                        bibleModeInfo.style.display = isActive ? 'block' : 'none';
+                        applyLayoutAdjustments();
                     });
                 }
 

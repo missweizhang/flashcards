@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Printable 2x2 Flashcards - Bible Verses</title>
-    <description>Printable 2x2 flashcards from Markdown source.</description>
+    <meta name="description" content="Printable 2x2 flashcards from Markdown source.">
     <link rel="stylesheet" href="flashcards.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,8 +14,30 @@
 
     <div class="controls">
         <input type="text" id="flashcardTitle" placeholder="Enter Flashcard Set Title" class="title-input">
-        <button id="toggleLineBreak">Toggle Punctuation Line Breaks</button>
-        <p class="info-message">Note: Font size auto-adjusts to fit content.</p>
+
+        <!-- Toggle for Bible Verse Mode -->
+        <div id="toggleBibleVerseMode" class="toggle-switch" role="button" aria-pressed="false" tabindex="0">
+            <span class="toggle-label">Mode: </span>
+            <span class="toggle-track">
+                <span class="toggle-thumb"></span>
+            </span>
+            <span class="toggle-status">Normal</span>
+        </div>
+
+        <!-- Toggle for Punctuation Line Breaks -->
+        <div id="toggleLineBreak" class="toggle-switch" role="button" aria-pressed="false" tabindex="0">
+            <span class="toggle-label">Line Breaks: </span>
+            <span class="toggle-track">
+                <span class="toggle-thumb"></span>
+            </span>
+            <span class="toggle-status">Default</span>
+        </div>
+
+        <div class="info-message">
+          <p>Note: Auto-adjust font size to fit content.</p>
+          <p class="bible-mode-info" style="display: none;">Pre-set font size for print: Chinese 20pt, English 16pt.</p>
+          <p class="punctuation-mode-info" style="display: none;">Prefer line break after punctuation in Chinese text.</p>
+        </div>
     </div>
 
     <div id="flashcard-container">

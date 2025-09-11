@@ -38,24 +38,78 @@ body {
 .controls .title-input::placeholder {
     color: #aaa;
 }
-.controls button {
-    padding: 8px 15px;
-    font-size: 1em;
-    cursor: pointer;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 5px;
-}
-.controls button:hover {
-    background-color: #0056b3;
-}
 .controls .info-message {
     font-size: 0.9em;
     color: #777;
-    margin: 0;
     flex-basis: 100%; /* Make info message take full width */
     text-align: center;
+}
+
+/* Toggle Switch Styling */
+.toggle-switch {
+    display: inline-flex; /* Use inline-flex to align label, track, status */
+    align-items: center;
+    cursor: pointer;
+    user-select: none; /* Prevent text selection */
+    padding: 5px 10px; /* Padding around the whole switch */
+    border-radius: 5px;
+    background-color: #f0f0f0; /* Light background for inactive state */
+    border: 1px solid #ccc;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    height: 38px; /* Match height of input/button */
+    box-sizing: border-box;
+}
+.toggle-switch:hover {
+    background-color: #e8e8e8;
+}
+.toggle-switch.active {
+    background-color: #d4edda; /* Light green for active state */
+    border-color: #28a745; /* Green border for active state */
+}
+
+.toggle-label {
+    font-size: 0.9em;
+    color: #333;
+    margin-right: 8px;
+    white-space: nowrap; /* Prevent label from wrapping */
+}
+
+.toggle-track {
+    width: 40px; /* Width of the track */
+    height: 20px; /* Height of the track */
+    background-color: #bbb; /* Gray for inactive track */
+    border-radius: 10px; /* Pill shape */
+    position: relative;
+    transition: background-color 0.2s ease-in-out;
+    margin-right: 8px;
+    flex-shrink: 0; /* Prevent track from shrinking */
+}
+.toggle-switch.active .toggle-track {
+    background-color: #28a745; /* Green for active track */
+}
+
+.toggle-thumb {
+    width: 16px; /* Size of the thumb */
+    height: 16px;
+    background-color: white;
+    border-radius: 50%; /* Circle shape */
+    position: absolute;
+    top: 2px; /* Center vertically */
+    left: 2px; /* Initial position */
+    transition: left 0.2s ease-in-out;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.toggle-switch.active .toggle-thumb {
+    left: 22px; /* Move to the right when active (40px track - 16px thumb - 2*2px padding = 20px) */
+}
+
+.toggle-status {
+    font-size: 0.9em;
+    color: #555;
+    white-space: nowrap; /* Prevent status text from wrapping */
+}
+.toggle-switch.active .toggle-status {
+    color: #28a745; /* Green for active status text */
 }
 
 
@@ -205,5 +259,13 @@ body.prefer-punctuation-breaks .flashcard .content {
 
     .flashcard .content {
        padding: 50px !important;
+    }
+
+        /* --- Bible Verse Mode: preset font sizes for printing  --- */
+    body.bible-verse-mode .chinese-text {
+        font-size: 20pt !important;
+    }
+    body.bible-verse-mode .english-text {
+        font-size: 16pt !important;
     }
 }
